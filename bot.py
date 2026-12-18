@@ -123,7 +123,8 @@ def salva_visti(visti):
 def main():
     for nome in ("EBAY_CLIENT_ID", "EBAY_CLIENT_SECRET", "TELEGRAM_TOKEN", "TELEGRAM_CHAT_ID"):
         if not os.environ.get(nome):
-            sys.exit(f"Manca la variabile {nome}")
+            print(f"Manca la chiave {nome}: aggiungila nei Secrets del repository. Per ora non faccio nulla.")
+            return
 
     ricerche = [r for r in json.loads(FILE_RICERCHE.read_text(encoding="utf-8")) if r.get("attiva", True)]
     visti = carica_visti()

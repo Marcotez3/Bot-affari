@@ -32,6 +32,7 @@ jobs:
         run: |
           git config user.name "bot-affari"
           git config user.email "bot-affari@users.noreply.github.com"
+          [ -f visti.json ] || exit 0
           git add visti.json
           git diff --cached --quiet || git commit -m "Aggiorna annunci visti"
           git push
