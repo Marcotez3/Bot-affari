@@ -1,0 +1,12 @@
+[
+  {"nome": "Controller PS5 con drift", "parole": "controller ps5 drift", "prezzo_max": 25, "condizioni": "USED|FOR_PARTS_OR_NOT_WORKING", "escludi": ["cover", "skin", "grip"]},
+  {"nome": "DualSense guasto", "parole": "dualsense non funzionante", "prezzo_max": 25, "condizioni": "USED|FOR_PARTS_OR_NOT_WORKING", "escludi": ["cover", "skin"]},
+  {"nome": "Lotto giochi PS4", "parole": "lotto giochi ps4", "prezzo_max": 40, "escludi": ["custodia vuota", "solo custodie"]},
+  {"nome": "Lotto giochi Switch", "parole": "lotto giochi switch", "prezzo_max": 60, "escludi": ["custodia vuota", "solo custodie"]},
+  {"nome": "Nintendo Switch", "parole": "nintendo switch console", "prezzo_min": 60, "prezzo_max": 150, "escludi": ["switch 2", "cover", "custodia", "solo scatola", "dock", "joy-con", "joycon"]},
+  {"nome": "PS5 console", "parole": "playstation 5 console", "prezzo_min": 150, "prezzo_max": 280, "escludi": ["solo scatola", "cover", "controller", "gioco", "rotta", "non funzionante"]},
+  {"nome": "iPhone 13 128GB", "parole": "iphone 13 128gb", "prezzo_min": 120, "prezzo_max": 220, "escludi": ["mini", "pro", "cover", "custodia", "icloud", "bloccato", "pezzi"]},
+  {"nome": "iPhone 12 schermo rotto", "parole": "iphone 12 schermo rotto", "prezzo_min": 50, "prezzo_max": 120, "condizioni": "USED|FOR_PARTS_OR_NOT_WORKING", "escludi": ["icloud", "bloccato", "cover", "solo scheda"]},
+  {"nome": "RTX 3060", "parole": "rtx 3060", "prezzo_min": 100, "prezzo_max": 170, "escludi": ["pc completo", "notebook", "laptop", "box"]},
+  {"nome": "AirPods Pro", "parole": "airpods pro originali", "prezzo_min": 50, "prezzo_max": 100, "escludi": ["custodia", "cover", "solo auricolare", "sinistro", "destro", "replica"], "attiva": false}
+]
