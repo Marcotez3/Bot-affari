@@ -1,0 +1,15 @@
+{
+  "attiva": true,
+  "sconto_minimo": 0.35,
+  "confronti_per_giro": 12,
+  "categorie": [
+    {"nome": "Smartphone", "categoria": "9355", "prezzo_min": 60, "prezzo_max": 600},
+    {"nome": "Console", "categoria": "139971", "prezzo_min": 50, "prezzo_max": 450},
+    {"nome": "Cuffie e auricolari", "categoria": "112529", "prezzo_min": 30, "prezzo_max": 300},
+    {"nome": "Schede video", "categoria": "27386", "prezzo_min": 60, "prezzo_max": 600},
+    {"nome": "Notebook", "categoria": "175672", "prezzo_min": 100, "prezzo_max": 800},
+    {"nome": "Tablet", "categoria": "171485", "prezzo_min": 60, "prezzo_max": 500},
+    {"nome": "Smartwatch", "categoria": "178893", "prezzo_min": 40, "prezzo_max": 350}
+  ],
+  "escludi": ["cover", "custodia", "case ", "pellicola", "vetro temperato", "scatola", "box vuot", "solo ", "ricambi", "pezzi", "rotto", "rotta", "guasto", "non funzionante", "non funziona", "icloud", "bloccato", "bloccata", "lotto", "cavo", "caricatore", "alimentatore", "supporto", "adattatore", "replica", "compatibile", "leggere", "difetto", "per parti", "skin", "sticker"]
+}

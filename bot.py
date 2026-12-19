@@ -22,6 +22,7 @@ from pathlib import Path
 CARTELLA = Path(__file__).resolve().parent
 FILE_RICERCHE = CARTELLA / "ricerche.json"
 FILE_VISTI = CARTELLA / "visti.json"
+FILE_SCOPERTA = CARTELLA / "scoperta.json"
 MAX_VISTI = 5000
 
 EBAY_TOKEN_URL = "https://api.ebay.com/identity/v1/oauth2/token"
@@ -74,6 +75,126 @@ def cerca(token, ricerca):
         "Accept-Language": "it-IT",
     })
     return risposta.get("itemSummaries", [])
+
+
+def cerca_browse(token, parametri):
+    url = EBAY_SEARCH_URL + "?" + urllib.parse.urlencode(parametri)
+    risposta = http(url, headers={
+        "Authorization": f"Bearer {token}",
+        "X-EBAY-C-MARKETPLACE-ID": "EBAY_IT",
+        "Accept-Language": "it-IT",
+    })
+    return risposta.get("itemSummaries", [])
+
+
+# ---------- Modalita' scoperta: annunci nuovi molto sotto il prezzo medio ----------
+
+PAROLE_VUOTE = {
+    "usato", "usata", "ottimo", "ottima", "ottime", "stato", "condizioni", "perfetto", "perfetta",
+    "perfettamente", "funzionante", "funzionanti", "come", "nuovo", "nuova", "con", "e", "di", "da",
+    "il", "la", "lo", "in", "per", "garanzia", "originale", "originali", "vendo", "bellissimo",
+    "pari", "a", "the", "and", "with", "nero", "nera", "bianco", "bianca", "blu", "rosso", "verde", "grigio",
+    "argento", "oro", "mezzanotte", "galassia", "viola", "rosa", "black", "white", "silver", "gold", "space",
+    "gray", "grey", "midnight", "starlight", "colore", "+", "-", "|", "/", "spedizione", "gratis", "gratuita",
+}
+cache_mercato = {}
+
+
+def chiave(titolo):
+    parole = []
+    for p in titolo.lower().replace(",", " ").replace("(", " ").replace(")", " ").split():
+        p = p.strip(".!*:;'\"")
+        if p and p not in PAROLE_VUOTE:
+            parole.append(p)
+    return " ".join(parole[:5])
+
+
+def prezzo(a):
+    try:
+        return float(a["price"]["value"])
+    except (KeyError, ValueError, TypeError):
+        return None
+
+
+def ha_parole(titolo, escludi):
+    t = titolo.lower() + " "
+    return any(p in t for p in escludi)
+
+
+def prezzo_mercato(token, k, categoria, escludi, item_id):
+    """Mediana dei prezzi degli annunci usati simili in Italia, o None se sono troppo pochi."""
+    if k in cache_mercato:
+        return cache_mercato[k]
+    annunci = cerca_browse(token, {
+        "q": k,
+        "category_ids": categoria,
+        "filter": "priceCurrency:EUR,itemLocationCountry:IT,conditions:{USED},buyingOptions:{FIXED_PRICE|BEST_OFFER}",
+        "limit": "50",
+    })
+    prezzi = sorted(p for a in annunci
+                    if a.get("itemId") != item_id and not ha_parole(a.get("title", ""), escludi)
+                    and (p := prezzo(a)))
+    if len(prezzi) < 8:
+        cache_mercato[k] = None
+        return None
+    taglio = len(prezzi) // 10
+    prezzi = prezzi[taglio:len(prezzi) - taglio]
+    mediana = prezzi[len(prezzi) // 2]
+    cache_mercato[k] = mediana
+    return mediana
+
+
+def scoperta(token, config, gia_visti, visti):
+    """Ritorna una lista di (annuncio, testo) per gli affari trovati."""
+    escludi = [p.lower() for p in config.get("escludi", [])]
+    sconto = float(config.get("sconto_minimo", 0.35))
+    candidati = []
+    for cat in config.get("categorie", []):
+        try:
+            annunci = cerca_browse(token, {
+                "category_ids": cat["categoria"],
+                "filter": f"price:[{cat['prezzo_min']}..{cat['prezzo_max']}],priceCurrency:EUR,"
+                          "itemLocationCountry:IT,conditions:{USED},buyingOptions:{FIXED_PRICE|BEST_OFFER}",
+                "sort": "newlyListed",
+                "limit": "50",
+            })
+        except Exception as errore:
+            print(f"Errore nella categoria '{cat['nome']}': {errore}")
+            continue
+        for a in annunci:
+            if a["itemId"] in gia_visti:
+                continue
+            gia_visti.add(a["itemId"])
+            visti.append(a["itemId"])
+            if not ha_parole(a.get("title", ""), escludi) and prezzo(a):
+                candidati.append((a, cat))
+
+    affari = []
+    for a, cat in candidati[:int(config.get("confronti_per_giro", 15))]:
+        k = chiave(a.get("title", ""))
+        if len(k.split()) < 2:
+            continue
+        try:
+            mercato = prezzo_mercato(token, k, cat["categoria"], escludi, a["itemId"])
+        except Exception as errore:
+            print(f"Errore nel confronto '{k}': {errore}")
+            continue
+        p = prezzo(a)
+        if mercato and p <= mercato * (1 - sconto):
+            risparmio = round((1 - p / mercato) * 100)
+            luogo = a.get("itemLocation", {})
+            dove = luogo.get("city") or luogo.get("stateOrProvince") or luogo.get("postalCode") or ""
+            righe = [
+                f"Possibile affare ({cat['nome']}): -{risparmio}% rispetto al mercato",
+                a.get("title", ""),
+                f"Prezzo: {p:.2f} EUR, di solito circa {mercato:.0f} EUR",
+            ]
+            if dove:
+                righe.append(f"Zona: {dove}")
+            righe.append("Controlla bene foto e descrizione: potrebbe mancare qualcosa.")
+            righe.append(a.get("itemWebUrl", ""))
+            affari.append((a, "\n".join(righe)))
+    return affari
 
 
 def filtra(annunci, ricerca):
@@ -144,6 +265,14 @@ def giro(ricerche, visti, gia_visti, primo_giro):
                 visti.append(a["itemId"])
                 nuovi.append((a, ricerca))
 
+    affari = []
+    config = json.loads(FILE_SCOPERTA.read_text(encoding="utf-8")) if FILE_SCOPERTA.exists() else {}
+    if config.get("attiva"):
+        try:
+            affari = scoperta(token, config, gia_visti, visti)
+        except Exception as errore:
+            print(f"Errore nella modalita' scoperta: {errore}")
+
     if primo_giro:
         # Al primo avvio segna come visti gli annunci gia' online, senza avvisare.
         invia_telegram(tg_token, tg_chat, f"Bot affari eBay attivo: controllo {len(ricerche)} ricerche. "
@@ -151,11 +280,13 @@ def giro(ricerche, visti, gia_visti, primo_giro):
     else:
         for a, ricerca in nuovi[:20]:
             invia_telegram(tg_token, tg_chat, messaggio(a, ricerca))
+        for a, testo in affari[:10]:
+            invia_telegram(tg_token, tg_chat, testo)
         if len(nuovi) > 20:
             invia_telegram(tg_token, tg_chat,
                            f"Altri {len(nuovi) - 20} annunci non inviati: alza i filtri in ricerche.json.")
     salva_visti(visti)
-    return len(nuovi)
+    return len(nuovi) + len(affari)
 
 
 def main():

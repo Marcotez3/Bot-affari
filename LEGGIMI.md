@@ -38,6 +38,19 @@ Apri `ricerche.json` su GitHub e premi la matita. Ogni ricerca ha:
 - `condizioni` (facoltativo): di base cerca solo l'usato. `USED|FOR_PARTS_OR_NOT_WORKING` include anche i pezzi guasti.
 - `attiva`: metti `false` per spegnere una ricerca senza cancellarla. AirPods è spenta perché ci sono molti falsi.
 
+## Modalità scoperta (offerte tech in generale)
+
+Oltre alle ricerche fisse, il bot guarda gli annunci usati nuovi in 7 categorie: smartphone, console, cuffie, schede video, notebook, tablet e smartwatch.
+Per ognuno cerca annunci simili e calcola il prezzo tipico. Se l'annuncio costa almeno il 35% in meno, ti avvisa con "Possibile affare".
+Si regola in `scoperta.json`:
+
+- `sconto_minimo`: 0.35 vuol dire almeno il 35% sotto il prezzo tipico. Più alto = meno avvisi, ma più buoni.
+- `categorie`: per ognuna la fascia di prezzo da guardare.
+- `escludi`: parole che fanno scartare l'annuncio (cover, rotto, icloud...).
+- `attiva`: metti `false` per spegnerla.
+
+Questi avvisi vanno sempre controllati: un prezzo molto basso può voler dire che manca un pezzo o che c'è un difetto non scritto nel titolo.
+
 ## Da sapere
 
 - Il repository è pubblico: così GitHub non mette limiti di minuti. Le 4 chiavi restano nascoste nei Secrets.
