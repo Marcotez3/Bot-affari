@@ -13,6 +13,7 @@ import base64
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -28,8 +29,12 @@ EBAY_SEARCH_URL = "https://api.ebay.com/buy/browse/v1/item_summary/search"
 
 def http(url, data=None, headers=None):
     req = urllib.request.Request(url, data=data, headers=headers or {})
-    with urllib.request.urlopen(req, timeout=30) as risposta:
-        return json.loads(risposta.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=30) as risposta:
+            return json.loads(risposta.read().decode("utf-8"))
+    except urllib.error.HTTPError as errore:
+        dettagli = errore.read().decode("utf-8", "replace")[:500]
+        raise RuntimeError(f"{errore.code} da {url.split('?')[0]}: {dettagli}") from None
 
 
 def token_ebay(client_id, client_secret):
@@ -132,7 +137,10 @@ def main():
     visti = visti or []
     gia_visti = set(visti)
 
-    token = token_ebay(os.environ["EBAY_CLIENT_ID"], os.environ["EBAY_CLIENT_SECRET"])
+    try:
+        token = token_ebay(os.environ["EBAY_CLIENT_ID"].strip(), os.environ["EBAY_CLIENT_SECRET"].strip())
+    except RuntimeError as errore:
+        sys.exit(f"eBay non accetta le chiavi (controlla EBAY_CLIENT_ID e EBAY_CLIENT_SECRET): {errore}")
     nuovi = []
     for ricerca in ricerche:
         try:
@@ -148,14 +156,14 @@ def main():
 
     if primo_giro:
         # Al primo avvio segna come visti gli annunci gia' online, senza avvisare.
-        invia_telegram(os.environ["TELEGRAM_TOKEN"], os.environ["TELEGRAM_CHAT_ID"],
+        invia_telegram(os.environ["TELEGRAM_TOKEN"].strip(), os.environ["TELEGRAM_CHAT_ID"].strip(),
                        f"Bot affari eBay attivo: controllo {len(ricerche)} ricerche. "
                        f"Ti avviso da ora per gli annunci nuovi.")
     else:
         for a, ricerca in nuovi[:20]:
-            invia_telegram(os.environ["TELEGRAM_TOKEN"], os.environ["TELEGRAM_CHAT_ID"], messaggio(a, ricerca))
+            invia_telegram(os.environ["TELEGRAM_TOKEN"].strip(), os.environ["TELEGRAM_CHAT_ID"].strip(), messaggio(a, ricerca))
         if len(nuovi) > 20:
-            invia_telegram(os.environ["TELEGRAM_TOKEN"], os.environ["TELEGRAM_CHAT_ID"],
+            invia_telegram(os.environ["TELEGRAM_TOKEN"].strip(), os.environ["TELEGRAM_CHAT_ID"].strip(),
                            f"Altri {len(nuovi) - 20} annunci non inviati: alza i filtri in ricerche.json.")
 
     salva_visti(visti)
