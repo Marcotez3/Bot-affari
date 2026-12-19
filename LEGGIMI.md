@@ -51,6 +51,15 @@ Si regola in `scoperta.json`:
 
 Questi avvisi vanno sempre controllati: un prezzo molto basso può voler dire che manca un pezzo o che c'è un difetto non scritto nel titolo.
 
+## Impostazioni generali (`impostazioni.json`)
+
+- `feedback_minimi` e `percentuale_feedback_minima`: scarta i venditori con meno di 10 feedback o sotto il 97% di positivi.
+- `parole_sospette`: se nel titolo c'è una di queste parole ("leggi bene", "no reso", "ricambi", "bloccato"...), l'annuncio viene scartato in tutte le ricerche.
+- `aste`: con `true` il bot ti avvisa anche delle aste delle tue ricerche che finiscono entro `aste_minuti_alla_fine` minuti con un prezzo (spedizione inclusa) sotto il tuo massimo. Le controlla ogni 3 giri, cioè ogni 30 minuti.
+- `riepilogo_ora`: alle 21 ricevi un messaggio con i 5 affari migliori del giorno.
+
+In tutti i confronti la spedizione è sommata al prezzo. Se un annuncio non indica la spedizione (per esempio solo ritiro a mano), il messaggio te lo dice.
+
 ## Da sapere
 
 - Il repository è pubblico: così GitHub non mette limiti di minuti. Le 4 chiavi restano nascoste nei Secrets.

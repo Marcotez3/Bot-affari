@@ -1,0 +1,28 @@
+{
+ "feedback_minimi": 10,
+ "percentuale_feedback_minima": 97,
+ "parole_sospette": [
+  "leggi bene",
+  "leggere bene",
+  "leggere attentamente",
+  "leggi la descrizione",
+  "leggere descrizione",
+  "no reso",
+  "nessun reso",
+  "non si accettano resi",
+  "ricambi",
+  "bloccato",
+  "bloccata",
+  "icloud",
+  "account google",
+  "frp",
+  "senza garanzia di funzionamento",
+  "venduto così",
+  "venduto cosi",
+  "as is"
+ ],
+ "aste": true,
+ "aste_ogni_giri": 3,
+ "aste_minuti_alla_fine": 60,
+ "riepilogo_ora": 21
+}
