@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "17 * * * *"   # ogni ora prova a partire; se il bot e' gia' acceso aspetta il suo turno
   workflow_dispatch:        # pulsante "Run workflow" per avviarlo a mano
+    inputs:
+      durata_minuti:
+        description: "Per quanti minuti resta acceso (0 = un solo controllo)"
+        default: "340"
 
 permissions:
   contents: write
@@ -27,7 +31,8 @@ jobs:
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          DURATA_MINUTI: "340"
+          DURATA_MINUTI: ${{ inputs.durata_minuti || '340' }}
+          PYTHONUNBUFFERED: "1"
           INTERVALLO_MINUTI: "10"
         run: python bot.py
       - name: Ricorda gli annunci gia' visti
