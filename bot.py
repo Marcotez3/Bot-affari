@@ -77,6 +77,12 @@ def cerca(token, ricerca):
     return risposta.get("itemSummaries", [])
 
 
+def link_venduti(parole):
+    """Ricerca eBay Italia filtrata su "Oggetti venduti" per vedere i prezzi reali di vendita."""
+    return "https://www.ebay.it/sch/i.html?" + urllib.parse.urlencode(
+        {"_nkw": parole, "LH_Sold": "1", "LH_Complete": "1", "LH_ItemCondition": "3000"})
+
+
 def cerca_browse(token, parametri):
     url = EBAY_SEARCH_URL + "?" + urllib.parse.urlencode(parametri)
     risposta = http(url, headers={
@@ -195,7 +201,8 @@ def scoperta(token, config, gia_visti, visti):
             if dove:
                 righe.append(f"Zona: {dove}")
             righe.append("Controlla bene foto e descrizione: potrebbe mancare qualcosa.")
-            righe.append(a.get("itemWebUrl", ""))
+            righe.append(f"Annuncio: {a.get('itemWebUrl', '')}")
+            righe.append(f"A quanto si vende davvero: {link_venduti(k)}")
             affari.append((a, "\n".join(righe)))
     print(f"Scoperta: {len(candidati)} annunci nuovi, {confronti} confrontati, "
           f"{con_prezzo} con prezzo tipico, {len(affari)} affari")
@@ -233,7 +240,8 @@ def messaggio(annuncio, ricerca):
         righe.append(f"Condizione: {annuncio['condition']}")
     if dove:
         righe.append(f"Zona: {dove}")
-    righe.append(annuncio.get("itemWebUrl", ""))
+    righe.append(f"Annuncio: {annuncio.get('itemWebUrl', '')}")
+    righe.append(f"A quanto si vende davvero: {link_venduti(ricerca['parole'])}")
     return "\n".join(righe)
 
 
