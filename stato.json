@@ -1,5 +1,20 @@
 {
  "data": "2026-12-19",
- "affari": [],
+ "affari": [
+  {
+   "titolo": "Apple iPhone 13 128GB Bianco iOS batteria 85-89% retro rotto/danneggiato",
+   "gruppo": "iPhone 13 128GB",
+   "totale": 156.69,
+   "risparmio": 0.288,
+   "url": "https://www.ebay.it/itm/940180968663?_skw=iphone+13+128gb&hash=itemdae72714d7:g:Z1cAAeSw1w5rJsyG"
+  },
+  {
+   "titolo": "SAMSUNG GALAXY A54 5G",
+   "gruppo": "Smartphone",
+   "totale": 113.58,
+   "risparmio": 0.456,
+   "url": "https://www.ebay.it/itm/168937914384?hash=item27557c0010:g:IAoAAeSwt3xrJs3G"
+  }
+ ],
  "riepilogo_inviato": "2026-12-19"
 }
