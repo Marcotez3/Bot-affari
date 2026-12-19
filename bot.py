@@ -137,6 +137,10 @@ def main():
     visti = visti or []
     gia_visti = set(visti)
 
+    cid = os.environ["EBAY_CLIENT_ID"].strip()
+    sec = os.environ["EBAY_CLIENT_SECRET"].strip()
+    print(f"Controllo chiavi: Client ID inizia con '{cid[:9]}', contiene PRD: {'-PRD-' in cid}, lunghezza {len(cid)}; "
+          f"Client Secret inizia con PRD: {sec.startswith('PRD-')}, lunghezza {len(sec)}")
     try:
         token = token_ebay(os.environ["EBAY_CLIENT_ID"].strip(), os.environ["EBAY_CLIENT_SECRET"].strip())
     except RuntimeError as errore:
