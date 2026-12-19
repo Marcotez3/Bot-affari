@@ -170,6 +170,7 @@ def scoperta(token, config, gia_visti, visti):
                 candidati.append((a, cat))
 
     affari = []
+    confronti = con_prezzo = 0
     for a, cat in candidati[:int(config.get("confronti_per_giro", 15))]:
         k = chiave(a.get("title", ""))
         if len(k.split()) < 2:
@@ -179,6 +180,8 @@ def scoperta(token, config, gia_visti, visti):
         except Exception as errore:
             print(f"Errore nel confronto '{k}': {errore}")
             continue
+        confronti += 1
+        con_prezzo += bool(mercato)
         p = prezzo(a)
         if mercato and p <= mercato * (1 - sconto):
             risparmio = round((1 - p / mercato) * 100)
@@ -194,6 +197,8 @@ def scoperta(token, config, gia_visti, visti):
             righe.append("Controlla bene foto e descrizione: potrebbe mancare qualcosa.")
             righe.append(a.get("itemWebUrl", ""))
             affari.append((a, "\n".join(righe)))
+    print(f"Scoperta: {len(candidati)} annunci nuovi, {confronti} confrontati, "
+          f"{con_prezzo} con prezzo tipico, {len(affari)} affari")
     return affari
 
 
