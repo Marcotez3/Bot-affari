@@ -13,6 +13,7 @@ import base64
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -125,26 +126,11 @@ def salva_visti(visti):
     FILE_VISTI.write_text(json.dumps(visti[-MAX_VISTI:]), encoding="utf-8")
 
 
-def main():
-    for nome in ("EBAY_CLIENT_ID", "EBAY_CLIENT_SECRET", "TELEGRAM_TOKEN", "TELEGRAM_CHAT_ID"):
-        if not os.environ.get(nome):
-            print(f"Manca la chiave {nome}: aggiungila nei Secrets del repository. Per ora non faccio nulla.")
-            return
-
-    ricerche = [r for r in json.loads(FILE_RICERCHE.read_text(encoding="utf-8")) if r.get("attiva", True)]
-    visti = carica_visti()
-    primo_giro = visti is None
-    visti = visti or []
-    gia_visti = set(visti)
-
-    cid = os.environ["EBAY_CLIENT_ID"].strip()
-    sec = os.environ["EBAY_CLIENT_SECRET"].strip()
-    print(f"Controllo chiavi: Client ID inizia con '{cid[:9]}', contiene PRD: {'-PRD-' in cid}, lunghezza {len(cid)}; "
-          f"Client Secret inizia con PRD: {sec.startswith('PRD-')}, lunghezza {len(sec)}")
-    try:
-        token = token_ebay(os.environ["EBAY_CLIENT_ID"].strip(), os.environ["EBAY_CLIENT_SECRET"].strip())
-    except RuntimeError as errore:
-        sys.exit(f"eBay non accetta le chiavi (controlla EBAY_CLIENT_ID e EBAY_CLIENT_SECRET): {errore}")
+def giro(ricerche, visti, gia_visti, primo_giro):
+    """Un controllo di tutte le ricerche. Ritorna quanti annunci nuovi ha trovato."""
+    tg_token = os.environ["TELEGRAM_TOKEN"].strip()
+    tg_chat = os.environ["TELEGRAM_CHAT_ID"].strip()
+    token = token_ebay(os.environ["EBAY_CLIENT_ID"].strip(), os.environ["EBAY_CLIENT_SECRET"].strip())
     nuovi = []
     for ricerca in ricerche:
         try:
@@ -160,18 +146,49 @@ def main():
 
     if primo_giro:
         # Al primo avvio segna come visti gli annunci gia' online, senza avvisare.
-        invia_telegram(os.environ["TELEGRAM_TOKEN"].strip(), os.environ["TELEGRAM_CHAT_ID"].strip(),
-                       f"Bot affari eBay attivo: controllo {len(ricerche)} ricerche. "
-                       f"Ti avviso da ora per gli annunci nuovi.")
+        invia_telegram(tg_token, tg_chat, f"Bot affari eBay attivo: controllo {len(ricerche)} ricerche. "
+                                          f"Ti avviso da ora per gli annunci nuovi.")
     else:
         for a, ricerca in nuovi[:20]:
-            invia_telegram(os.environ["TELEGRAM_TOKEN"].strip(), os.environ["TELEGRAM_CHAT_ID"].strip(), messaggio(a, ricerca))
+            invia_telegram(tg_token, tg_chat, messaggio(a, ricerca))
         if len(nuovi) > 20:
-            invia_telegram(os.environ["TELEGRAM_TOKEN"].strip(), os.environ["TELEGRAM_CHAT_ID"].strip(),
+            invia_telegram(tg_token, tg_chat,
                            f"Altri {len(nuovi) - 20} annunci non inviati: alza i filtri in ricerche.json.")
-
     salva_visti(visti)
-    print(f"Ricerche: {len(ricerche)}, annunci nuovi: {len(nuovi)}, primo giro: {primo_giro}")
+    return len(nuovi)
+
+
+def main():
+    for nome in ("EBAY_CLIENT_ID", "EBAY_CLIENT_SECRET", "TELEGRAM_TOKEN", "TELEGRAM_CHAT_ID"):
+        if not os.environ.get(nome):
+            print(f"Manca la chiave {nome}: aggiungila nei Secrets del repository. Per ora non faccio nulla.")
+            return
+
+    ricerche = [r for r in json.loads(FILE_RICERCHE.read_text(encoding="utf-8")) if r.get("attiva", True)]
+    visti = carica_visti()
+    primo_giro = visti is None
+    visti = visti or []
+    gia_visti = set(visti)
+
+    # DURATA_MINUTI > 0: il bot resta acceso e ripete il controllo ogni INTERVALLO_MINUTI.
+    durata = float(os.environ.get("DURATA_MINUTI", "0") or 0) * 60
+    intervallo = float(os.environ.get("INTERVALLO_MINUTI", "10") or 10) * 60
+    fine = time.monotonic() + durata
+    errori_di_fila = 0
+    while True:
+        try:
+            n = giro(ricerche, visti, gia_visti, primo_giro)
+            print(f"{time.strftime('%H:%M')} ricerche: {len(ricerche)}, annunci nuovi: {n}, primo giro: {primo_giro}")
+            primo_giro = False
+            errori_di_fila = 0
+        except RuntimeError as errore:
+            errori_di_fila += 1
+            print(f"Errore nel controllo: {errore}")
+            if "oauth2/token" in str(errore) and errori_di_fila >= 3:
+                sys.exit("eBay non accetta le chiavi (controlla EBAY_CLIENT_ID e EBAY_CLIENT_SECRET).")
+        if time.monotonic() + intervallo > fine:
+            break
+        time.sleep(intervallo)
 
 
 if __name__ == "__main__":

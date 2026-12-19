@@ -1,6 +1,6 @@
 # Bot affari eBay
 
-Ogni 30 minuti, giorno e notte, il bot cerca su eBay Italia gli annunci nuovi sotto il prezzo massimo che hai scelto e ti manda un messaggio su Telegram con prezzo, condizione e link.
+Ogni 10 minuti, giorno e notte, il bot cerca su eBay Italia gli annunci nuovi sotto il prezzo massimo che hai scelto e ti manda un messaggio su Telegram con prezzo, condizione e link.
 Usa l'accesso ufficiale di eBay, quindi il tuo account non rischia nulla. Gira gratis su GitHub, anche a computer spento.
 
 ## 1. Crea il bot Telegram (5 minuti)
@@ -40,7 +40,8 @@ Apri `ricerche.json` su GitHub e premi la matita. Ogni ricerca ha:
 
 ## Da sapere
 
-- Con un repository privato GitHub regala 2.000 minuti al mese: un controllo ogni 30 minuti ne usa circa 1.500. Se vuoi controllare ogni 15 minuti, rendi il repository pubblico (lì i minuti sono illimitati) e cambia `*/30` in `*/15` nel file `bot.yml`.
+- Il repository è pubblico: così GitHub non mette limiti di minuti. Le 4 chiavi restano nascoste nei Secrets.
+- Ogni avvio resta acceso quasi 6 ore e controlla ogni 10 minuti; GitHub prova a riavviarlo ogni ora.
 - GitHub a volte ritarda i controlli di qualche minuto nelle ore di punta.
 - Il bot cerca solo su eBay. Per Subito e Vinted usa le ricerche salvate con le notifiche delle loro app.
 - Arrivano al massimo 20 avvisi per giro. Se sono troppi, abbassa `prezzo_max` o aggiungi parole in `escludi`.

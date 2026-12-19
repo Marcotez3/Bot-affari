@@ -2,8 +2,8 @@ name: Bot affari eBay
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # ogni 30 minuti, giorno e notte
-  workflow_dispatch:          # pulsante "Run workflow" per provarlo a mano
+    - cron: "17 * * * *"   # ogni ora prova a partire; se il bot e' gia' acceso aspetta il suo turno
+  workflow_dispatch:        # pulsante "Run workflow" per avviarlo a mano
 
 permissions:
   contents: write
@@ -15,24 +15,29 @@ concurrency:
 jobs:
   cerca:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Cerca affari
+      - name: Cerca affari (ogni 10 minuti per quasi 6 ore)
         env:
           EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DURATA_MINUTI: "340"
+          INTERVALLO_MINUTI: "10"
         run: python bot.py
       - name: Ricorda gli annunci gia' visti
+        if: always()
         run: |
+          [ -f visti.json ] || exit 0
           git config user.name "bot-affari"
           git config user.email "bot-affari@users.noreply.github.com"
-          [ -f visti.json ] || exit 0
           git add visti.json
-          git diff --cached --quiet || git commit -m "Aggiorna annunci visti"
+          git diff --cached --quiet && exit 0
+          git commit -m "Aggiorna annunci visti"
+          git pull --rebase -X theirs origin main || true
           git push
