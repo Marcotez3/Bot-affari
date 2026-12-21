@@ -1,5 +1,41 @@
 {
  "data": "2026-12-21",
- "affari": [],
+ "affari": [
+  {
+   "titolo": "Nintendo Switch Lite Grigia + bass pro shops the strike Championship edition",
+   "gruppo": "Nintendo Switch",
+   "totale": 105.8,
+   "risparmio": 0.295,
+   "url": "https://www.ebay.it/itm/801065777962?_skw=nintendo+switch+console&hash=itemba833dbb2a:g:~gUAAeSweqlrKFiC"
+  },
+  {
+   "titolo": "Samsung Galaxy Smartphone Android Nero Stile Slate - Modello Samsung Galaxy",
+   "gruppo": "Smartphone",
+   "totale": 75.09,
+   "risparmio": 0.656,
+   "url": "https://www.ebay.it/itm/257907760655?hash=item3c0c801e0f:g:PaIAAeSwZ-trKDfI"
+  },
+  {
+   "titolo": "NOTEBOOK 15,6\" FHD TOUCH LENOVO FLEX 2 15-D i3 RAM 16GB SSD 256GB PC NVIDIA 820M",
+   "gruppo": "Notebook",
+   "totale": 199.99,
+   "risparmio": 0.58,
+   "url": "https://www.ebay.it/itm/407447071078?hash=item5eddbce966:g:d9QAAeSwrwdrKJzE"
+  },
+  {
+   "titolo": "NOTEBOOK 15,6\" FHD TOUCH LENOVO FLEX 2-15D i3 RAM 16GB SSD 256GB PC NVIDIA 820M",
+   "gruppo": "Notebook",
+   "totale": 219.99,
+   "risparmio": 0.538,
+   "url": "https://www.ebay.it/itm/407447076211?hash=item5eddbcfd73:g:pYoAAeSw0mxrKKCw"
+  },
+  {
+   "titolo": "Samsung Galaxy A50  128  GB ",
+   "gruppo": "Smartphone",
+   "totale": 68.32,
+   "risparmio": 0.456,
+   "url": "https://www.ebay.it/itm/138021659094?hash=item2022bb61d6:g:h9cAAeSwZYxrKMvu"
+  }
+ ],
  "riepilogo_inviato": "2026-12-20"
 }
