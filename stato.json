@@ -1,5 +1,34 @@
 {
  "data": "2026-12-26",
- "affari": [],
- "riepilogo_inviato": "2026-12-25"
+ "affari": [
+  {
+   "titolo": "Lotto giochi ps4",
+   "gruppo": "Lotto giochi PS4",
+   "totale": 31.92,
+   "risparmio": 0.202,
+   "url": "https://www.ebay.it/itm/860265277411?_skw=lotto+giochi+ps4&hash=itemc84bce67e3:g:9R0AAeSw5fBrLtLq"
+  },
+  {
+   "titolo": "Console Nintendo Switch 32 GB Nero solo schermo Leggi descrizione 6075",
+   "gruppo": "Nintendo Switch",
+   "totale": 69.9,
+   "risparmio": 0.534,
+   "url": "https://www.ebay.it/itm/801082641917?_skw=nintendo+switch+console&hash=itemba843f0dfd:g:zSgAAeSwIpJrLqQq"
+  },
+  {
+   "titolo": "Google Pixel 7 Pro 5G - 12GB/256GB - Hazel Green - Ottime Condizioni",
+   "gruppo": "Smartphone",
+   "totale": 249.99,
+   "risparmio": 0.606,
+   "url": "https://www.ebay.it/itm/801083195051?hash=itemba84477eab:g:LK8AAeSw-C5rLtaC"
+  },
+  {
+   "titolo": "Lenovo Notebook 15,6\" FHD AMD A6 8GB RAM 256GB SSD Windows 11,Webcam",
+   "gruppo": "Notebook",
+   "totale": 142.9,
+   "risparmio": 0.445,
+   "url": "https://www.ebay.it/itm/366905112760?hash=item556d3fb8b8:g:6pwAAeSwOphrLxqy"
+  }
+ ],
+ "riepilogo_inviato": "2026-12-24"
 }
