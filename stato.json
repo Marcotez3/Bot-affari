@@ -1,117 +1,12 @@
 {
- "data": "2026-12-27",
+ "data": "2026-12-28",
  "affari": [
   {
-   "titolo": "Apple iPhone 13 128GB Rosso iOS 17.2.1 Modello A2633 MLPJ3B/A",
-   "gruppo": "iPhone 13 128GB",
-   "totale": 213.7,
-   "risparmio": 0.029,
-   "url": "https://www.ebay.it/itm/860267731157?_skw=iphone+13+128gb&hash=itemc84bf3d8d5:g:oi8AAeSw8aBrMD~E"
-  },
-  {
-   "titolo": "Nintendo Switch Lite blu azzurra Ottimo · PAL ITA",
+   "titolo": "Nintendo switch lite turchese",
    "gruppo": "Nintendo Switch",
-   "totale": 134.86,
-   "risparmio": 0.101,
-   "url": "https://www.ebay.it/itm/820531588465?_skw=nintendo+switch+console&hash=itembf0b7e6d71:g:T7cAAeSwrcNrMRNY"
-  },
-  {
-   "titolo": "CONSOLE PLAYSTATION PORTAL PS5 Sony Nero ",
-   "gruppo": "PS5 console",
-   "totale": 220.0,
-   "risparmio": 0.214,
-   "url": "https://www.ebay.it/itm/128272462581?_skw=playstation+5+console&hash=item1ddda272f5:g:27QAAeSw5nNrMRuK"
-  },
-  {
-   "titolo": "Apple iPhone X 64GB Nero iOS smartphone fotocamera doppia stile classico",
-   "gruppo": "Smartphone",
-   "totale": 75.97,
-   "risparmio": 0.53,
-   "url": "https://www.ebay.it/itm/336964459386?hash=item4e74a59b7a:g:bRQAAeSwgFFrMNVV"
-  },
-  {
-   "titolo": "Apple iPhone 13 128GB Blu smartphone con scatola e cavo originale",
-   "gruppo": "iPhone 13 128GB",
-   "totale": 171.7,
-   "risparmio": 0.22,
-   "url": "https://www.ebay.it/itm/336964867202?_skw=iphone+13+128gb&hash=item4e74abd482:g:isgAAeSwjrZrMSls"
-  },
-  {
-   "titolo": "Huawei MateBook 13",
-   "gruppo": "Notebook",
-   "totale": 234.5,
-   "risparmio": 0.447,
-   "url": "https://www.ebay.it/itm/128272511899?hash=item1ddda3339b:g:zL4AAeSw9H1rMSiP"
-  },
-  {
-   "titolo": "Apple iPad 8ª generazione 32 GB Wi-Fi + Cellular con Apple Pencil",
-   "gruppo": "Tablet",
-   "totale": 121.0,
-   "risparmio": 0.42,
-   "url": "https://www.ebay.it/itm/960356901920?hash=itemdf99bb6420:g:6q0AAeSw4aZrMTD-"
-  },
-  {
-   "titolo": "Samsung Galaxy S21 5G 256GB 8GB RAM SM-G991N Nero Android Slate",
-   "gruppo": "Smartphone",
-   "totale": 172.3,
-   "risparmio": 0.399,
-   "url": "https://www.ebay.it/itm/237279618749?hash=item373ef7a6bd:g:HjMAAeSwaRVrMTSS"
-  },
-  {
-   "titolo": "Samsung Galaxy Watch5 SM-R910 44mm Grafite/Grigio 16GB GPS BT Wi‑Fi",
-   "gruppo": "Smartwatch",
-   "totale": 50.61,
-   "risparmio": 0.512,
-   "url": "https://www.ebay.it/itm/227680322879?hash=item3502ce053f:g:k38AAeSwWdRrMT6w"
-  },
-  {
-   "titolo": "Samsung Galaxy S25 Edge 12GB RAM 256GB Nero Titanium Jetblack SM-S937B/DS",
-   "gruppo": "Smartphone",
-   "totale": 600.0,
-   "risparmio": 0.501,
-   "url": "https://www.ebay.it/itm/820532163633?hash=itembf0b873431:g:LcYAAeSwnsNrMUDK"
-  },
-  {
-   "titolo": "SAPPHIRE NITRO+ Radeon RX 570 4GB GDDR5 PCIe x16 DP HDMI DVI OC",
-   "gruppo": "Schede video",
-   "totale": 68.1,
-   "risparmio": 0.428,
-   "url": "https://www.ebay.it/itm/117584092086?hash=item1b608edbb6:g:ciUAAeSwhSxrMUDv"
-  },
-  {
-   "titolo": "Microsoft Xbox Series S 512GB perfettamente funzionante",
-   "gruppo": "Console",
-   "totale": 310.0,
-   "risparmio": 0.354,
-   "url": "https://www.ebay.it/itm/940198503312?hash=itemdae832a390:g:1gkAAeSwXbhrMUFC"
-  },
-  {
-   "titolo": "Sony PlayStation 3 PS3 Slim 160GB nera CECH-3004B PAL HDMI Blu-Ray + GTA V",
-   "gruppo": "Console",
-   "totale": 62.69,
-   "risparmio": 0.381,
-   "url": "https://www.ebay.it/itm/267883863998?hash=item3e5f1f5fbe:g:LQYAAeSwjtRrMUIt"
-  },
-  {
-   "titolo": "Sony PS Vita Console Portatile Nero per Sony PlayStation Vita + Memory Card 8GB ",
-   "gruppo": "Console",
-   "totale": 113.66,
-   "risparmio": 0.392,
-   "url": "https://www.ebay.it/itm/287819966830?hash=item430368296e:g:OLQAAeSw49BrMVRk"
-  },
-  {
-   "titolo": "Samsung Galaxy S24 Ultra 512gb",
-   "gruppo": "Smartphone",
-   "totale": 475.7,
-   "risparmio": 0.422,
-   "url": "https://www.ebay.it/itm/117584219493?hash=item1b6090cd65:g:fI4AAeSwRR1rMWIf"
-  },
-  {
-   "titolo": "Samsung Galaxy S24 Ultra 512GB 12GB RAM Android Wi‑Fi NFC Bluetooth Argento",
-   "gruppo": "Smartphone",
-   "totale": 508.0,
-   "risparmio": 0.383,
-   "url": "https://www.ebay.it/itm/840254715643?hash=itemc3a31576fb:g:l8YAAeSwpttrMW0e"
+   "totale": 94.3,
+   "risparmio": 0.371,
+   "url": "https://www.ebay.it/itm/198896254404?_skw=nintendo+switch+console&hash=item2e4f23fdc4:g:AdYAAeSwEDhrMaU-"
   }
  ],
  "riepilogo_inviato": "2026-12-27"
