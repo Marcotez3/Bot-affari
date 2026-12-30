@@ -1,5 +1,34 @@
 {
  "data": "2026-12-30",
- "affari": [],
+ "affari": [
+  {
+   "titolo": "Lenovo Gaming NVIDIA GeForce RTX 3060 6 GB – Intel i5, Ram 16GB, SSD 512",
+   "gruppo": "Notebook",
+   "totale": 465.7,
+   "risparmio": 0.412,
+   "url": "https://www.ebay.it/itm/227684491118?hash=item35030d9f6e:g:7IUAAeSwgXxrNLZH"
+  },
+  {
+   "titolo": "Microsoft Xbox One S ",
+   "gruppo": "Console",
+   "totale": 77.7,
+   "risparmio": 0.352,
+   "url": "https://www.ebay.it/itm/147749624180?hash=item2266905974:g:ayUAAeSw8fNrNMA7"
+  },
+  {
+   "titolo": "Nintendo 3DS Console Portatile Bianca CTR-001 PAL 2GB Schermo 3D Wi-Fi",
+   "gruppo": "Console",
+   "totale": 83.89,
+   "risparmio": 0.475,
+   "url": "https://www.ebay.it/itm/366912714803?hash=item556db3b833:g:gEcAAeSwGwlrNNvo"
+  },
+  {
+   "titolo": "nintendo switch oled",
+   "gruppo": "Nintendo Switch",
+   "totale": 125.1,
+   "risparmio": 0.166,
+   "url": "https://www.ebay.it/itm/407465858255?_skw=nintendo+switch+console&hash=item5ededb94cf:g:H88AAeSw-~5rNOAm"
+  }
+ ],
  "riepilogo_inviato": "2026-12-29"
 }
