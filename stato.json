@@ -1,5 +1,13 @@
 {
  "data": "2026-12-31",
- "affari": [],
+ "affari": [
+  {
+   "titolo": "Xiaomi Redmi Note 13 256GB Nero Snapdragon 685 108MP NFC USB-C 8GB RAM",
+   "gruppo": "Smartphone",
+   "totale": 93.9,
+   "risparmio": 0.43,
+   "url": "https://www.ebay.it/itm/267886917607?hash=item3e5f4df7e7:g:oYcAAeSwSmFrM8a~"
+  }
+ ],
  "riepilogo_inviato": "2026-12-30"
 }
