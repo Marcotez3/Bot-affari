@@ -1,131 +1,40 @@
 {
- "data": "2027-01-01",
+ "data": "2027-01-02",
  "affari": [
   {
-   "titolo": "Apple iPhone 11 64 GB",
-   "gruppo": "Smartphone",
-   "totale": 78.4,
-   "risparmio": 0.5,
-   "url": "https://www.ebay.it/itm/307363517236?hash=item47904b1334:g:60UAAeSwqIJrN12E"
-  },
-  {
-   "titolo": "Apple iPhone 14",
-   "gruppo": "Smartphone",
-   "totale": 107.6,
-   "risparmio": 0.692,
-   "url": "https://www.ebay.it/itm/307363524634?hash=item47904b301a:g:8wUAAeSwbURrN2Ae"
-  },
-  {
-   "titolo": "Samsung Galaxy Tab A8 10,5\"",
-   "gruppo": "Tablet",
-   "totale": 78.4,
-   "risparmio": 0.445,
-   "url": "https://www.ebay.it/itm/307363529225?hash=item47904b4209:g:26UAAeSweUprN2GH"
-  },
-  {
-   "titolo": "Nintendo Switch Lite Turchese 32GB con 3 giochi",
-   "gruppo": "Nintendo Switch",
-   "totale": 104.7,
-   "risparmio": 0.302,
-   "url": "https://www.ebay.it/itm/801105622005?_skw=nintendo+switch+console&hash=itemba859db3f5:g:nC0AAeSwXyNrN2Sb"
-  },
-  {
-   "titolo": "iPhone 15Pro 128Gb",
-   "gruppo": "Smartphone",
-   "totale": 373.06,
-   "risparmio": 0.352,
-   "url": "https://www.ebay.it/itm/860283211882?hash=itemc84ce0106a:g:pVcAAeSw1mBrN3ni"
-  },
-  {
-   "titolo": "CONSOLE NINTENDO SWITCH  + GIOCO MARIO ODYSSEY + CONTROLLER",
-   "gruppo": "Console",
-   "totale": 154.99,
-   "risparmio": 0.525,
-   "url": "https://www.ebay.it/itm/820551035042?hash=itembf0ca728a2:g:vccAAeSwCldrN3ju"
-  },
-  {
-   "titolo": "Microsoft Surface Pro 4 12,3\" intel i7  16gb Ram ",
-   "gruppo": "Tablet",
-   "totale": 135.5,
-   "risparmio": 0.351,
-   "url": "https://www.ebay.it/itm/407469913459?hash=item5edf197573:g:dDcAAeSwGHxrN32L"
-  },
-  {
-   "titolo": "SEGA Mega Drive 2 PAL + Controller + Cavi + Gioco World Class Leader Board",
-   "gruppo": "Console",
-   "totale": 87.7,
-   "risparmio": 0.43,
-   "url": "https://www.ebay.it/itm/920315293319?hash=itemd64710ee87:g:13UAAeSw6PdrN4Si"
-  },
-  {
-   "titolo": "Microsoft Surface Laptop go",
-   "gruppo": "Notebook",
-   "totale": 115.1,
-   "risparmio": 0.682,
-   "url": "https://www.ebay.it/itm/257927952426?hash=item3c0db4382a:g:0coAAeSwj2NrN43N"
-  },
-  {
-   "titolo": "Apple iPhone 14 Smartphone Nero iOS, stile classico, stato batteria 76%",
-   "gruppo": "Smartphone",
-   "totale": 265.5,
-   "risparmio": 0.423,
-   "url": "https://www.ebay.it/itm/920315558736?hash=itemd64714fb50:g:RwUAAeSw1kFrN5ph"
-  },
-  {
-   "titolo": "Nintendo NES Entertainment System Mattel PAL con Zapper, cavi e alim. ORIGINALI",
-   "gruppo": "Console",
-   "totale": 73.5,
-   "risparmio": 0.605,
-   "url": "https://www.ebay.it/itm/117589735636?hash=item1b60e4f8d4:g:JjwAAeSw7uNrN6Ad"
-  },
-  {
-   "titolo": "Nintendo Switch v1 + accessori",
-   "gruppo": "Nintendo Switch",
-   "totale": 141.12,
-   "risparmio": 0.059,
-   "url": "https://www.ebay.it/itm/227688068499?_skw=nintendo+switch+console&hash=item3503443593:g:J84AAeSw3TtrN9T3"
-  },
-  {
-   "titolo": "Realme Gt Master Edition 5g",
-   "gruppo": "Smartphone",
-   "totale": 105.4,
-   "risparmio": 0.406,
-   "url": "https://www.ebay.it/itm/880254277391?hash=itemccf33e570f:g:RioAAeSwEqVrN9IP"
-  },
-  {
-   "titolo": "Apple iPhone 13 Starlight 128GB A2633 con scatola, batteria 73%",
+   "titolo": "Apple iPhone 13 128GB Verde Green 5G – Con Scatola Originale",
    "gruppo": "iPhone 13 128GB",
-   "totale": 208.69,
+   "totale": 208.7,
    "risparmio": 0.051,
-   "url": "https://www.ebay.it/itm/138045578545?_skw=iphone+13+128gb&hash=item2024285d31:g:RtMAAeSwOphrMsaZ"
+   "url": "https://www.ebay.it/itm/168933039778?_skw=iphone+13+128gb&hash=item2755319ea2:g:OYEAAeSw9HprI8HM"
   },
   {
-   "titolo": "Apple iPhone 14 256 GB - Purple",
+   "titolo": "Apple iPhone 15 256 GB Verde iOS connettività USB-C MTPA3QL/A",
    "gruppo": "Smartphone",
-   "totale": 210.0,
-   "risparmio": 0.505,
-   "url": "https://www.ebay.it/itm/267888276873?hash=item3e5f62b589:g:51YAAeSwKulrN-nP"
+   "totale": 178.72,
+   "risparmio": 0.7,
+   "url": "https://www.ebay.it/itm/327537745226?hash=item4c42c55d4a:g:M4IAAeSwTLxrODK6"
   },
   {
-   "titolo": "iPad Pro 12.9” 128GB Wi-Fi Oro",
-   "gruppo": "Tablet",
-   "totale": 224.1,
-   "risparmio": 0.649,
-   "url": "https://www.ebay.it/itm/940210709699?hash=itemdae8ece4c3:g:y1wAAeSwas1rFDAa"
+   "titolo": "Apple MacBook Pro 16\" i7 6‑core 2,6GHz 16GB RAM 512GB SSD Radeon 5300M",
+   "gruppo": "Notebook",
+   "totale": 196.86,
+   "risparmio": 0.514,
+   "url": "https://www.ebay.it/itm/198907065775?hash=item2e4fc8f5af:g:QwUAAeSwU0lrODFn"
   },
   {
-   "titolo": "Apple iPhone 14 Smartphone Nero iOS, stile classico, stato batteria 76%",
-   "gruppo": "Smartphone",
-   "totale": 265.5,
-   "risparmio": 0.464,
-   "url": "https://www.ebay.it/itm/920316646652?hash=itemd6472594fc:g:RwUAAeSw1kFrN5ph"
+   "titolo": "Sony PlayStation 5 Slim Disco 1TB (prima del acquisto leggi descrizione)",
+   "gruppo": "Console",
+   "totale": 401.75,
+   "risparmio": 0.498,
+   "url": "https://www.ebay.it/itm/840269781364?hash=itemc3a3fb5974:g:0fEAAeSww65rOJdA"
   },
   {
-   "titolo": "Console NINTENDO SWITCH V1 Unpatched solo Schermo in Ottime Condizioni",
-   "gruppo": "Nintendo Switch",
-   "totale": 109.9,
-   "risparmio": 0.267,
-   "url": "https://www.ebay.it/itm/128281352606?_skw=nintendo+switch+console&hash=item1dde2a199e:g:BhQAAeSwhcFrOAUE"
+   "titolo": "GIGABYTE GeForce GTX 1060 Windforce OC 3GB GDDR5",
+   "gruppo": "Schede video",
+   "totale": 70.38,
+   "risparmio": 0.436,
+   "url": "https://www.ebay.it/itm/117590657995?hash=item1b60f30bcb:g:JqYAAeSwU0lrOK5T"
   }
  ],
  "riepilogo_inviato": "2027-01-01"
